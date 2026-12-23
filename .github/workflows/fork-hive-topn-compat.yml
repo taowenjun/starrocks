@@ -1,0 +1,63 @@
+name: Fork Hive TopN compatibility validation
+on:
+  push:
+    branches: [fork-ci-hive-topn-compat]
+    paths: ['.github/hive-topn-compat/**', '.github/workflows/fork-hive-topn-compat.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fork-hive-topn-compat-linux
+  cancel-in-progress: true
+jobs:
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      TARGET_SHA: 1cbdde0552210d05ccc388ae8a090d0137a71943
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: control
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: taowenjun/starrocks
+          ref: ${{ env.TARGET_SHA }}
+          path: source
+          persist-credentials: false
+      - name: Inspect runner and free preinstalled SDK space
+        shell: bash
+        run: |
+          mkdir -p evidence
+          free -h | tee evidence/memory.txt
+          df -h | tee evidence/disk-before.txt
+          # Only disposable SDK directories on this GitHub-hosted runner.
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h | tee evidence/disk-after.txt
+          printf '%s\n' 'docker.io/starrocks/dev-env-ubuntu@sha256:ee0b13020b6f43bc1f832d873520d5adefc3d651178f9903a7ec8afae75d83e4' > evidence/image.txt
+      - name: Pull and inspect pinned dependency image
+        shell: bash
+        run: |
+          image=$(cat evidence/image.txt)
+          docker pull "$image" 2>&1 | tee evidence/image-pull.log
+          docker image inspect "$image" > evidence/image-inspect.json
+          docker run --rm --entrypoint /bin/bash "$image" -lc 'env | sort; gcc --version; cmake --version; ls -ld /var/local/thirdparty/installed' | tee evidence/image-environment.txt
+      - name: Build target and run only six compatibility tests
+        shell: bash
+        run: |
+          image=$(cat evidence/image.txt)
+          docker run --rm --shm-size=2g \
+            -e TARGET_SHA="$TARGET_SHA" \
+            -v "$GITHUB_WORKSPACE/source:/workspace/source" \
+            -v "$GITHUB_WORKSPACE/evidence:/evidence" \
+            -v "$GITHUB_WORKSPACE/control/.github/hive-topn-compat:/control:ro" \
+            --entrypoint /bin/bash "$image" /control/run.sh
+      - name: Upload exact source and test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hive-topn-compat-${{ github.run_id }}
+          path: evidence/
+          retention-days: 14
+          if-no-files-found: error

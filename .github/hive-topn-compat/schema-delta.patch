@@ -1,0 +1,6 @@
+--- baseline/PlanNodes.thrift
++++ pr/PlanNodes.thrift
+@@ -1633,0 +1634,3 @@
++
++    // Each eligible Hive range has a constant sort key. Never use this as a scan-wide limit.
++    33: optional i64 hive_partition_topn_limit

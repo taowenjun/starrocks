@@ -1,0 +1,14 @@
+{
+  "target_sha": "1cbdde0552210d05ccc388ae8a090d0137a71943",
+  "baseline_sha": "049fbfe04b8573b405188c64874744476dca54b2",
+  "generator_version": "Apache Thrift 0.24.0",
+  "runtime_version": "Apache Thrift Java 0.24.0",
+  "jdk": "17.0.20.1",
+  "schema_change": "Only optional i64 field 33 hive_partition_topn_limit in THdfsScanNode",
+  "protocol_scope": "Actual generated old/new Java classes; not a mixed FE/CN cluster rollout",
+  "sha256": {
+    "old_schema": "bd0d42f5317f3231338f6ad7c891b87a5bfbf967bcf62490f8b5ee20e2b5388f",
+    "new_schema": "77e95c058647c922bc9b7dae3afc055458ddd6c5abde7806825d458faf3ee2d3",
+    "harness": "325f9e4568e1eeaea748f8122b031674b69dece4f3b2752b2eda80695848f6a0"
+  }
+}

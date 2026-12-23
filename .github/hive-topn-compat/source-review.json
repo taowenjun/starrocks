@@ -1,0 +1,26 @@
+{
+  "target_sha": "1cbdde0552210d05ccc388ae8a090d0137a71943",
+  "scope": "Source lifecycle review, backed by the completed unmodified full connector_hive_test run; targeted DataSource runtime cases are pending separately.",
+  "completed_full_target_run": "https://github.com/taowenjun/starrocks/actions/runs/51222559532",
+  "checks": [
+    "New hint is guarded by __isset and a positive value; default budget is disabled.",
+    "FE adds a scan hint and retains the local/final TopN operators.",
+    "Dynamic split publisher copies the complete parent TScanRange and attaches a child split context.",
+    "ConnectorChunkSource creates a fresh DataSource for each morsel, with the same node/provider and its own split context.",
+    "HiveDataSource owns the budget by value; it is not shared in HiveDataSourceProvider.",
+    "HiveDataSource::open applies child offsets, while partition id and file format remain in the copied range.",
+    "HiveDataSource::get_next trims only the successful last chunk and short-circuits future scanner reads after exhausting the local budget."
+  ],
+  "files_sha256": {
+    "gensrc/thrift/PlanNodes.thrift": "77e95c058647c922bc9b7dae3afc055458ddd6c5abde7806825d458faf3ee2d3",
+    "fe/fe-core/src/test/java/com/starrocks/sql/plan/HivePartitionPruneLimitTest.java": "7a1423e03dfa97bf30a63f8588d92a876ccd97acebde5d015e50d8e776139fec",
+    "fe/fe-core/src/main/java/com/starrocks/sql/plan/HivePartitionTopNRule.java": "4eb0a24e56cf717b0736585ca227df7ebad364e3b1a06122ab12077fcb8bccc7",
+    "be/test/connector/hive/hive_connector_test.cpp": "c9a8d4394c2706bff925ed02dcbced7d0d55369c65a07b769f609fe6982ee6e0",
+    "be/src/exec/pipeline/scan/connector_scan_operator.cpp": "026316809a18dbb3b5883d8545ffd10c85181de05af42a4a437de710bf86ddb2",
+    "be/src/connector/hive/hive_connector.cpp": "6431ca592569b54c1eb1e2eb49072ba91631e836666b24a8cac480acf0489e43",
+    "be/src/connector/hive/hive_connector.h": "2f3dccd7df2f0a77abfee8b3656f06549c75d832e32394cc67f9c451aaa0e032",
+    "be/src/connector/hive/scanner/hdfs_scanner.cpp": "37fdb2e06c9418dda660d9cbe6288211bc0f56dedd574c8181b90f1843c272d7",
+    "be/src/connector/hive/scanner/hdfs_scanner.h": "01d2168dd6aa240493b14bb2db941ed892cbe962c00d33da0ee059747445ba10",
+    "be/src/compute_env/query/file_scan_split_context.h": "9e4b21205134aadb573abf964573787fece3d6e002322bc055efe4afd446d17e"
+  }
+}

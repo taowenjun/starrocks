@@ -1,0 +1,8 @@
+{
+  "target_sha": "1cbdde0552210d05ccc388ae8a090d0137a71943",
+  "baseline_sha": "049fbfe04b8573b405188c64874744476dca54b2",
+  "scenarios": 14,
+  "assertions": 181,
+  "result": "passed",
+  "scope": "Real old/new generated THdfsScanNode Java code using Binary and Compact Thrift protocols; not a mixed-cluster rollout"
+}
